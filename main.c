@@ -387,7 +387,7 @@ int main(void) {
     bool haveTH = si7020Read(&tempC, &humPct);
     bool havePz = pzemRead(&pz);
 
-    if (!haveTH) DBG_LOG(DBG_SENSORS, "si7020 read failed\r\n");
+    if (!haveTH) DBG_LOG(DBG_SENSORS, "si7020 read failed: step %u\r\n", si7020LastStep);
     if (!havePz) DBG_LOG(DBG_SENSORS, "pzem read failed\r\n");
 
     // Integer printout (chprintf has no float support here)

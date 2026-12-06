@@ -13,8 +13,10 @@ has no `I` command path and no `O` handler (see the weather node README for the 
 
 - STM32 Radio Node Mini V1.0 (STM32F103C8T6), RFM69HCW 868 MHz module.
 - Radio: SPI1 (PA4 NSS, PA5 SCK, PA6 MISO, PA7 MOSI), IRQ on PA3.
-- Temperature and humidity: Si7020-A20 on I2C1 (PB8 SCL, PB9 SDA), address 0x40.
-  The board schematic shows a Si7020. The HTU21D uses the same address and commands.
+- Temperature and humidity: Si7020-A20 on PB8 (SCL) and PB9 (SDA), address 0x40, read with
+  bit-banged I2C. The board schematic shows a Si7020. The HTU21D uses the same address and commands.
+  The ChibiOS I2C peripheral did not get an acknowledge from the sensor on this board, so the
+  driver uses GPIO instead.
 - Energy meter: PZEM-004T v4 on USART3 (PB10 TX, PB11 RX), 9600 8N1, Modbus RTU, slave 0xF8.
 - Heater relay: PA0, active high. The relay is off at boot.
 - Console (debug output): USART1 on PA9 (TX) and PA10 (RX), 115200 8N1.
@@ -103,7 +105,7 @@ its lines, 0 to hide them.
 
 - `main.c` – application: radio, sensors, heater output, settings.
 - `config.h` – addresses, timing, relay pin and debug switches.
-- `source/si7020.*` – temperature and humidity over I2C.
+- `source/si7020.*` – temperature and humidity, bit-banged I2C on PB8/PB9.
 - `source/pzem.*` – PZEM-004T v4 Modbus reader.
 - `source/rfm69*.{c,h}` – RFM69 driver, copied from the OHS fingerprint node.
 - `cfg/` – ChibiOS HAL/RT configuration, copied from the OHS fingerprint node.
