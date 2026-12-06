@@ -1,0 +1,7 @@
+build/
+.dep/
+secrets.h
+*.bin
+*.elf
+*.hex
+*.map
