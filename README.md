@@ -140,8 +140,6 @@ to 1 to see its lines, 0 to hide them. The whole console can be left out at buil
 
 ## Open points
 
-- **Relay state after a reset:** the node assumes the relay is off at boot, but a latching relay
-  keeps its position through a reset. Accepted for now; the owner decided it is not important.
 - **Power-up glitch:** until the firmware starts, PA8 is an input. Add a pull-down
   resistor on the relay driver so the relay stays off during reset.
 
