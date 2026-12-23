@@ -1,5 +1,5 @@
 /*
- * pzem.c - PZEM-004T v4 reader (Modbus RTU, USART3)
+ * pzem.c - PZEM-004T v4 reader (Modbus RTU, USART1: PA9 TX, PA10 RX)
  */
 #include <string.h>
 
@@ -28,9 +28,9 @@ static uint16_t crc16(const uint8_t *buf, uint8_t len) {
 }
 
 void pzemInit(void) {
-  palSetPadMode(GPIOB, GPIOB_TX3, PAL_MODE_STM32_ALTERNATE_PUSHPULL);
-  palSetPadMode(GPIOB, GPIOB_RX3, PAL_MODE_INPUT_PULLUP);
-  sdStart(&SD3, &pzemSerialCfg);
+  palSetPadMode(GPIOA, GPIOA_TX1, PAL_MODE_STM32_ALTERNATE_PUSHPULL);
+  palSetPadMode(GPIOA, GPIOA_RX1, PAL_MODE_INPUT_PULLUP);
+  sdStart(&SD1, &pzemSerialCfg);
 }
 
 bool pzemRead(pzemData_t *out) {
@@ -53,10 +53,10 @@ bool pzemRead(pzemData_t *out) {
   req[7] = crc >> 8;
 
   // Discard anything left over, then ask
-  while (sdGetTimeout(&SD3, TIME_IMMEDIATE) != MSG_TIMEOUT) { }
-  sdWriteTimeout(&SD3, req, sizeof(req), TIME_MS2I(PZEM_TIMEOUT_MS));
+  while (sdGetTimeout(&SD1, TIME_IMMEDIATE) != MSG_TIMEOUT) { }
+  sdWriteTimeout(&SD1, req, sizeof(req), TIME_MS2I(PZEM_TIMEOUT_MS));
 
-  got = sdReadTimeout(&SD3, rep, sizeof(rep), TIME_MS2I(PZEM_TIMEOUT_MS));
+  got = sdReadTimeout(&SD1, rep, sizeof(rep), TIME_MS2I(PZEM_TIMEOUT_MS));
   if (got != sizeof(rep)) return false;
   if (rep[0] != PZEM_SLAVE_ADDR) return false;
   if (rep[1] != 0x04) return false;   // 0x84 would be an exception

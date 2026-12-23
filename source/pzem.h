@@ -1,5 +1,5 @@
 /*
- * pzem.h - PZEM-004T v4 energy meter over Modbus RTU (USART3, PB10 TX, PB11 RX)
+ * pzem.h - PZEM-004T v4 energy meter over Modbus RTU (USART1, PA9 TX, PA10 RX)
  *
  * The meter is read with function 0x04 (input registers) 0x0000..0x0009 at
  * 9600 8N1, slave address PZEM_SLAVE_ADDR (factory default 0xF8).

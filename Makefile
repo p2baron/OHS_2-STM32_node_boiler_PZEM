@@ -156,8 +156,11 @@ CPPWARN = -Wall -Wextra -Wundef
 # Start of user section
 #
 
+# Debug console switch: `make DEBUG_ENABLE=0` builds without the console (see config.h)
+DEBUG_ENABLE ?= 1
+
 # List all user C define here, like -D_DEBUG=1
-UDEFS =
+UDEFS = -DDEBUG_ENABLE=$(DEBUG_ENABLE)
 
 # Define ASM defines here
 UADEFS =

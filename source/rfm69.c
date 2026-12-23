@@ -48,7 +48,7 @@
 #endif
 
 #if RFM69_DEBUG
-#define DBG(...) {chprintf((BaseSequentialStream*) &SD1, __VA_ARGS__);}
+#define DBG(...) {chprintf((BaseSequentialStream*) &SD3, __VA_ARGS__);} // debug console (USART3); SD1 is the PZEM
 #else
 #define DBG(...)
 #endif
